@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 export default function LeadCapture() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState({ message: '', state: '' });
@@ -17,23 +15,26 @@ export default function LeadCapture() {
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
+  function onInvalid(event) {
+    setStatus({
+      message: 'Please enter a valid email address to preview the form response.',
+      state: 'error',
+    });
+    event.currentTarget.focus();
+  }
+
   function onSubmit(event) {
     event.preventDefault();
 
-    if (!emailPattern.test(email.trim())) {
-      setStatus({
-        message: 'Please enter a valid email address so we know where to send your update.',
-        state: 'error',
-      });
+    if (!event.currentTarget.checkValidity()) {
       emailInput.current?.focus();
       return;
     }
 
     setStatus({
-      message: 'You’re on the list. Your first market update will be on its way soon.',
+      message: 'This is a demo preview. No information was submitted.',
       state: 'success',
     });
-    setEmail('');
   }
 
   return (
@@ -49,17 +50,17 @@ export default function LeadCapture() {
       <div className="access-panel" id="access">
         <div>
           <h2>Get the week in view.</h2>
-          <p>Join the list for neighbourhood updates. Sold prices and full-market search arrive when you create an account.</p>
+          <p>Preview how a future market-update signup could work. This demo does not save or share your email.</p>
           <address className="access-contact"><span>Pedram Nasiri · Sales Representative</span><a href="tel:+16478399647">647-839-9647</a></address>
         </div>
-        <form id="market-form" noValidate onSubmit={onSubmit}>
+        <form id="market-form" onSubmit={onSubmit}>
           <label htmlFor="email">Email address</label>
           <div className="form-row">
-            <input ref={emailInput} id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required value={email} onChange={(event) => setEmail(event.target.value)} />
-            <button className="button button--primary" type="submit">Keep me in view <span aria-hidden="true">→</span></button>
+            <input ref={emailInput} id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required value={email} onChange={(event) => setEmail(event.target.value)} onInvalid={onInvalid} />
+            <button className="button button--primary" type="submit">Preview response <span aria-hidden="true">→</span></button>
           </div>
           <p id="form-status" className={`form-status${status.state ? ` is-${status.state}` : ''}`} role="status" aria-live="polite">{status.message}</p>
-          <small>No market data is shared until you choose to create an account.</small>
+          <small>Demo only — no email is submitted or stored.</small>
         </form>
       </div>
     </>

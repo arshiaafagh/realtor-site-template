@@ -23,6 +23,12 @@ assert.doesNotMatch(
 
 assert.match(component, /^['\"]use client['\"]/);
 assert.match(component, /Please enter a valid email address/);
-assert.match(component, /You’re on the list/);
+assert.match(component, /This is a demo preview\. No information was submitted\./);
+assert.doesNotMatch(component, /You’re on the list|on its way soon|noValidate/);
+assert.match(component, /onInvalid=\{onInvalid\}/);
+assert.match(component, /checkValidity\(\)/);
 assert.match(component, /matchMedia\('\(prefers-reduced-motion: reduce\)'\)/);
 assert.match(page, /<LeadCapture \/>/);
+assert.match(page, /<br className="hero-title-break"\s*\/>{' '}move through the city\./);
+assert.match(css, /\.hero-title-break\s*\{[^}]*display:\s*none/);
+assert.match(css, /\.hero-headshot\s*\{[^}]*right:\s*-?\d+(?:px|vw)[^}]*opacity:\s*\.?(?:[6-9]|1)/);

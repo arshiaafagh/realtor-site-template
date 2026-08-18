@@ -32,7 +32,7 @@ export default function Home() {
               <span>Pedram Nasiri · Sales Representative</span>
               <a href="tel:+16478399647">647-839-9647</a>
             </address>
-            <h1 id="hero-title">A clearer way to<br />move through the city.</h1>
+            <h1 id="hero-title">A clearer way to<br className="hero-title-break" />{' '}move through the city.</h1>
             <p>Curated homes, neighbourhood context, and the sales data that helps the next move feel considered.</p>
             <div className="hero-actions"><a className="button button--primary" href="#homes">Explore sample homes <span aria-hidden="true">→</span></a><a className="button button--ghost" href="#access">Get in touch <span aria-hidden="true">↗</span></a></div>
           </div>
